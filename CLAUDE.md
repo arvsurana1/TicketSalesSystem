@@ -33,4 +33,15 @@ Thousands of simulated buyers compete for a limited number of seats.
 
 ## Status
 
-Nothing is built yet. Language, permanent data store, and project layout are undecided. These are the user's decisions: offer options and a recommendation, don't assume. Record decisions, and build/test commands, here once they exist.
+Nothing is built yet.
+
+Decided:
+
+- Backend: Python + FastAPI
+- Permanent database: PostgreSQL (a unique constraint is the final guard against double-selling)
+- Frontend: HTML and CSS (how to handle live updates is undecided)
+- The app will be deployed, not only run locally (where is undecided)
+
+Undecided, being discussed one at a time in this order: frontend live updates, running Redis and Kafka locally, buyer simulator, project layout, deployment.
+
+These are the user's decisions: offer options and a recommendation, don't assume. Record decisions, and build/test commands, here once they exist.
