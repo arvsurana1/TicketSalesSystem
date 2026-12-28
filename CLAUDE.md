@@ -39,9 +39,12 @@ Decided:
 
 - Backend: Python + FastAPI
 - Permanent database: PostgreSQL (a unique constraint is the final guard against double-selling)
-- Frontend: HTML and CSS (how to handle live updates is undecided)
-- The app will be deployed, not only run locally (where is undecided)
+- Frontend: HTML, CSS and plain JavaScript. Live updates start with polling, then move to Server-Sent Events (SSE) later
+- Local services: Docker Compose, added one at a time (PostgreSQL, then Redis, then Kafka in KRaft mode). FastAPI runs directly on Windows at first
+- Buyer simulator: own Python script first (asyncio + httpx), Locust later. It must check the database after each run, and must fail against a deliberately unsafe version
+- Project layout: one FastAPI web app plus two Kafka workers (payment, email) in this repo, sharing one PostgreSQL database. Not full microservices. Folders: app/, workers/, frontend/, simulator/, tests/, each created only when needed
+- Deployment: AWS, once the app passes its test locally. Which AWS services to use, and how to host Kafka there, is deferred until then
 
-Undecided, being discussed one at a time in this order: frontend live updates, running Redis and Kafka locally, buyer simulator, project layout, deployment.
+Next step: the deliberately unsafe version (PostgreSQL in Docker, one seat, an unprotected FastAPI sell endpoint), then a collision test that catches it double-selling.
 
 These are the user's decisions: offer options and a recommendation, don't assume. Record decisions, and build/test commands, here once they exist.
