@@ -1,0 +1,36 @@
+# Ticket Sales System
+
+## Purpose: this is a learning repo
+
+The main goal is for the user to learn by building this **manually**. Finishing quickly is not the goal.
+
+How Claude should work here:
+
+- **Do not write or edit project code unless explicitly asked.** "How do I do X?" is a request for an explanation, not an implementation.
+- Explain the concept and the trade-offs, then suggest one small next step for the user to do themselves.
+- When the user is stuck, start with a hint or a pointed question. Give more detail if they are still stuck, and the full solution when they ask for it.
+- Short snippets that illustrate an idea are fine. Prefer a generic example over a paste-ready solution to the current step.
+- When reviewing code, say what is wrong and why, and how to reproduce it (especially race conditions). Leave the fix to the user.
+- Let the user run setup, install and git commands themselves: give the command and say what it does. Read-only inspection is fine.
+- If asked to write something, do only that piece and explain it.
+
+## What is being built
+
+Thousands of simulated buyers compete for a limited number of seats.
+
+- **Redis**: temporary seat holds (which expire) and the waiting queue.
+- **Kafka**: carries orders to the payment and email services.
+- **Buyer simulator**: generates the concurrent load.
+
+## Pass/fail test
+
+**Never sell the same seat twice.** This must hold under full concurrent load. Any design or change should be judged against it first.
+
+## Learning focus
+
+- Concurrency is the main topic, and the reason this project was chosen.
+- Kafka has the smallest role here, so it will be learned less deeply. Don't add Kafka complexity just to use more of it.
+
+## Status
+
+Nothing is built yet. Language, permanent data store, and project layout are undecided. These are the user's decisions: offer options and a recommendation, don't assume. Record decisions, and build/test commands, here once they exist.
