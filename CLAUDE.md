@@ -33,7 +33,12 @@ Thousands of simulated buyers compete for a limited number of seats.
 
 ## Status
 
-Nothing is built yet.
+Done: PostgreSQL 18 runs in Docker Compose, and data survives `docker compose down` and `up -d`.
+
+Commands:
+
+- Start: `docker compose up -d`. Stop: `docker compose down` (adding `-v` deletes the data)
+- SQL prompt: `docker compose exec Ticket-Sales-System-Service psql -U <POSTGRES_USER> -d <POSTGRES_DB>` (values are in `.env`, which must never be committed)
 
 Decided:
 
